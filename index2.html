@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/redux@4.2.1/dist/redux.min.js"></script>
+</head>
+<body>
+
+    <h3 id="myout">0</h3>
+    <button onclick="async()">click</button>
+    <script>
+        function myreducer (state={count : 0} , action){
+            switch(action.type){
+                case "inc" : return {...state , count : state.count+1};
+                default : return state
+            }   
+        }
+
+        const mymiddleware = state=>next=>action=>{
+            if(typeof action === "function"){
+                return action(state.dispatch,state.getState)
+            } return next(action)
+        }
+       const store = Redux.createStore(
+        myreducer,
+        Redux.applyMiddleware(mymiddleware)
+       )
+     function render(){
+        document.getElementById("myout").innerText=store.getState().count
+     }
+     store.subscribe(render)
+     function async(){
+        store.dispatch(function(dispatch){
+            setTimeout(()=>{
+            dispatch({type  : "inc"})
+            },1000)
+        })
+     }
+
+    </script>
+</body>
+</html>

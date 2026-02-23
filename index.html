@@ -1,0 +1,59 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Redux Async Only</title>
+  <script src="https://unpkg.com/redux@4.2.1/dist/redux.min.js"></script>
+</head>
+<body>
+
+<h2>Count: <span id="count">0</span></h2>
+<button onclick="asyncIncrement()">Async Increment</button>
+
+<script>
+
+  // 1️⃣ Reducer
+  function reducer(state = { count: 0 }, action) {
+    switch (action.type) {
+      case "INC":
+        return { count: state.count + 1 }
+      default:
+        return state
+    }
+  }
+
+  // 2️⃣ Custom Async Middleware
+  const asyncMiddleware = store => next => action => {
+    if (typeof action === "function") {
+      return action(store.dispatch, store.getState)
+    }
+    return next(action)
+  }
+
+  // 3️⃣ Store
+  const store = Redux.createStore(
+    reducer,
+    Redux.applyMiddleware(asyncMiddleware)
+  )
+
+  // 4️⃣ Render
+  function render() {
+    document.getElementById("count").innerText =
+      store.getState().count
+  }
+
+  store.subscribe(render)
+  render()
+
+  // 5️⃣ Only Async Function
+  function asyncIncrement() {
+    store.dispatch(function(dispatch) {
+      setTimeout(() => {
+        dispatch({ type: "INC" })
+      }, 1000)
+    })
+  }
+
+</script>
+
+</body>
+</html> -->
